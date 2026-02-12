@@ -1,0 +1,259 @@
+<% content_for :title do %>
+  DPE Tertiaire
+<% end %>
+
+<div class="min-h-screen bg-background text-foreground" data-controller="company">
+  <div class="mx-auto max-w-6xl px-6 py-12">
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm uppercase tracking-[0.2em] text-muted-foreground">Exploration</p>
+          <h1 class="text-3xl font-semibold">DPE Tertiaire</h1>
+          <p class="mt-2 text-sm text-muted-foreground">Filtrer par étiquette DPE et visualiser sur la carte.</p>
+        </div>
+
+        <div class="rounded-xl border border-border bg-card p-4 shadow-sm">
+          <%= form_with url: dpe_tertiaires_path, method: :get, local: true, class: "flex flex-wrap items-end gap-3", data: { controller: "export", etiquette: @selected_etiquette, year: @selected_year, departement: @selected_departement } do |f| %>
+            <div class="flex flex-col gap-1">
+              <%= f.label :etiquette_dpe, "Étiquette DPE", class: "text-xs text-muted-foreground" %>
+              <%= f.select :etiquette_dpe, options_for_select(@etiquettes, @selected_etiquette), { include_blank: "Toutes" }, class: "h-10 min-w-[140px] rounded-md border border-border bg-background px-3 text-sm" %>
+            </div>
+            <div class="flex flex-col gap-1">
+              <%= f.label :annee_dpe, "Année DPE", class: "text-xs text-muted-foreground" %>
+              <%= f.select :annee_dpe, options_for_select(@years, @selected_year), { include_blank: "Toutes" }, class: "h-10 min-w-[140px] rounded-md border border-border bg-background px-3 text-sm" %>
+            </div>
+            <div class="flex flex-col gap-1">
+              <%= f.label :departement, "Département", class: "text-xs text-muted-foreground" %>
+              <%= f.select :departement, options_for_select(@departements, @selected_departement), { include_blank: "Tous" }, class: "h-10 min-w-[140px] rounded-md border border-border bg-background px-3 text-sm" %>
+            </div>
+            <%= f.submit "Filtrer", class: "h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90" %>
+            <button type="button" class="h-10 rounded-md border border-border bg-background px-4 text-sm font-medium hover:bg-muted/60" data-export-target="button" data-action="click->export#start">
+              Exporter CSV
+            </button>
+            <% if @selected_etiquette.present? || @selected_year.present? || @selected_departement.present? %>
+              <%= link_to "Réinitialiser", dpe_tertiaires_path, class: "text-sm text-muted-foreground underline" %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-medium">Carte</h2>
+          <p class="text-xs text-muted-foreground">Affichage limité à <%= DpeTertiairesController::MAP_LIMIT %> points.</p>
+        </div>
+        <div
+          id="map"
+          class="mt-4 h-[520px] w-full overflow-hidden rounded-xl border border-border"
+          data-controller="map"
+          data-map-endpoint-value="<%= @map_points_endpoint %>"
+          data-action="map:open->street-view#open"
+        ></div>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-medium">Top 10 dépassements</h2>
+          <p class="text-xs text-muted-foreground">Classement dynamique selon les filtres (conso − seuil de référence).</p>
+        </div>
+        <div class="mt-4 overflow-auto rounded-xl border border-border">
+          <table class="min-w-full text-sm">
+            <thead class="bg-muted/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th class="px-4 py-3">#</th>
+                <th class="px-4 py-3">Entreprise</th>
+                <th class="px-4 py-3">Adresse</th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <div>Conso</div>
+                  <div class="text-[11px] font-normal normal-case text-muted-foreground">kWhEF/m²/an</div>
+                </th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <div>Seuil</div>
+                  <div class="text-[11px] font-normal normal-case text-muted-foreground">kWhEF/m²/an</div>
+                </th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <div>Dépassement</div>
+                  <div class="text-[11px] font-normal normal-case text-muted-foreground">kWhEF/m²/an</div>
+                </th>
+                <th class="px-4 py-3 text-right">Détails</th>
+                <th class="px-4 py-3 text-right">Google Maps</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <% if @top_exceeders.blank? %>
+                <tr>
+                  <td colspan="9" class="px-4 py-6 text-center text-sm text-muted-foreground">
+                    Aucun dépassement trouvé pour ces filtres.
+                  </td>
+                </tr>
+              <% else %>
+                <% @top_exceeders.each_with_index do |item, index| %>
+                  <% dpe = item[:dpe] %>
+                  <% payload = @modal_payload_by_id[dpe.id] || {} %>
+                  <tr class="hover:bg-muted/40">
+                    <td class="px-4 py-3 tabular-nums"><%= index + 1 %></td>
+                    <td class="px-4 py-3"><%= dpe.nom_entreprise.presence || "—" %></td>
+                    <td class="px-4 py-3"><%= dpe.adresse_ban %></td>
+                    <td class="px-4 py-3 tabular-nums"><%= format("%.1f", item[:conso]) %></td>
+                    <td class="px-4 py-3 tabular-nums"><%= format("%.1f", item[:seuil_reference]) %></td>
+                    <td class="px-4 py-3 tabular-nums font-medium text-rose-700"><%= format("%.1f", item[:delta]) %></td>
+                    <td class="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm hover:bg-muted/60"
+                        data-action="click->company#open"
+                        data-company-name="<%= dpe.nom_entreprise.to_s %>"
+                        data-naf-code="<%= dpe.naf_code.to_s %>"
+                        data-naf-label="<%= dpe.naf_label.to_s %>"
+                        data-surface-utile="<%= dpe.surface_utile.to_s %>"
+                        data-conso-ef-m2="<%= payload[:conso_ef_m2].present? ? format('%.1f', payload[:conso_ef_m2]) : '' %>"
+                        data-threshold="<%= payload[:seuil_reference_2030].present? ? format('%.1f', payload[:seuil_reference_2030]) : '' %>"
+                        data-threshold-source="<%= payload[:seuil_reference_source].to_s %>"
+                        data-average-threshold="<%= payload[:seuil_moyen_2030].present? ? format('%.1f', payload[:seuil_moyen_2030]) : '' %>"
+                        data-activity-threshold="<%= payload[:seuil_2030].to_s %>"
+                        data-threshold-zone="<%= payload[:zone].to_s %>"
+                        data-threshold-altitude="<%= payload[:altitude].to_s %>"
+                        data-threshold-categorie="<%= payload[:categorie].to_s %>"
+                        data-threshold-sous-categorie="<%= payload[:sous_categorie].to_s %>"
+                        data-threshold-ok="<%= payload[:ok].nil? ? '' : payload[:ok] %>"
+                        data-match-type="<%= payload[:match_type].to_s %>"
+                        title="Détails"
+                      >
+                        Voir
+                      </button>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <a
+                        class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm hover:bg-muted/60"
+                        href="https://www.google.com/maps/search/?api=1&query=<%= ERB::Util.url_encode(dpe.adresse_ban.to_s) %>"
+                        target="_blank"
+                        rel="noopener"
+                        title="Ouvrir dans Google Maps"
+                      >
+                        Ouvrir
+                      </a>
+                    </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-medium">Aperçu des résultats</h2>
+          <p class="text-xs text-muted-foreground">Affichage limité à <%= DpeTertiairesController::TABLE_LIMIT %> lignes.</p>
+        </div>
+        <div class="mt-4 overflow-auto rounded-xl border border-border">
+          <table class="min-w-full text-sm">
+            <thead class="bg-muted/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th class="px-4 py-3 whitespace-nowrap">Date DPE</th>
+                <th class="px-4 py-3">Étiquette DPE</th>
+                <th class="px-4 py-3">Adresse</th>
+                <th class="px-4 py-3">Commune</th>
+                <th class="px-4 py-3">Surface utile</th>
+                <th class="px-4 py-3 text-right">Entreprise</th>
+                <th class="px-4 py-3 text-right">Google Maps</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <% @dpe_tertiaires.each do |dpe| %>
+                <% payload = @modal_payload_by_id[dpe.id] || {} %>
+                <tr class="hover:bg-muted/40">
+                  <td class="px-4 py-3 whitespace-nowrap"><%= dpe.date_etablissement_dpe %></td>
+                  <td class="px-4 py-3"><%= dpe.etiquette_dpe %></td>
+                  <td class="px-4 py-3"><%= dpe.adresse_ban %></td>
+                  <td class="px-4 py-3"><%= dpe.nom_commune_ban.presence || dpe.nom_commune_brut %></td>
+                  <td class="px-4 py-3"><%= dpe.surface_utile %></td>
+                  <td class="px-4 py-3 text-right">
+                    <button
+                      type="button"
+                      class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm hover:bg-muted/60"
+                      data-action="click->company#open"
+                      data-company-name="<%= dpe.nom_entreprise.to_s %>"
+                      data-naf-code="<%= dpe.naf_code.to_s %>"
+                      data-naf-label="<%= dpe.naf_label.to_s %>"
+                      data-surface-utile="<%= dpe.surface_utile.to_s %>"
+                      data-conso-ef-m2="<%= payload[:conso_ef_m2].present? ? format('%.1f', payload[:conso_ef_m2]) : '' %>"
+                      data-threshold="<%= payload[:seuil_reference_2030].present? ? format('%.1f', payload[:seuil_reference_2030]) : '' %>"
+                      data-threshold-source="<%= payload[:seuil_reference_source].to_s %>"
+                      data-average-threshold="<%= payload[:seuil_moyen_2030].present? ? format('%.1f', payload[:seuil_moyen_2030]) : '' %>"
+                      data-activity-threshold="<%= payload[:seuil_2030].to_s %>"
+                      data-threshold-zone="<%= payload[:zone].to_s %>"
+                      data-threshold-altitude="<%= payload[:altitude].to_s %>"
+                      data-threshold-categorie="<%= payload[:categorie].to_s %>"
+                      data-threshold-sous-categorie="<%= payload[:sous_categorie].to_s %>"
+                      data-threshold-ok="<%= payload[:ok].nil? ? '' : payload[:ok] %>"
+                      data-match-type="<%= payload[:match_type].to_s %>"
+                      title="Détails"
+                    >
+                      Voir
+                    </button>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <a
+                      class="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-3 text-sm hover:bg-muted/60"
+                      href="https://www.google.com/maps/search/?api=1&query=<%= ERB::Util.url_encode(dpe.adresse_ban.to_s) %>"
+                      target="_blank"
+                      rel="noopener"
+                      title="Ouvrir dans Google Maps"
+                    >
+                      Ouvrir
+                    </a>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <%# TODO: Re-enable later (DVF matching). %>
+      <div class="hidden" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="fixed inset-0 z-[1000] hidden items-center justify-center bg-slate-900/60 p-6" data-company-target="modal" data-action="click->company#close">
+    <div class="flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl" data-action="click->company#stopPropagation">
+      <div class="flex items-center justify-between border-b border-border px-5 py-4">
+        <div class="flex flex-col gap-1">
+          <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">Entreprise</p>
+          <h3 class="text-lg font-medium" data-company-target="title">Nom de l'entreprise</h3>
+        </div>
+        <button type="button" class="rounded-md border border-border px-3 py-1 text-sm" data-action="click->company#close">Fermer</button>
+      </div>
+      <div class="flex flex-col gap-4 p-5">
+        <p class="text-sm text-muted-foreground" data-company-target="activity"></p>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <%# <div class="rounded-xl border border-border bg-background p-4">
+            <p class="text-xs uppercase tracking-wide text-muted-foreground">Surface utile</p>
+            <p class="mt-1 text-2xl font-semibold tabular-nums" data-company-target="surface">—</p>
+            <p class="text-xs text-muted-foreground">m²</p>
+          </div> %>
+
+          <div class="rounded-xl border border-border bg-background p-4">
+            <p class="text-xs uppercase tracking-wide text-muted-foreground">Consommation (estimée)</p>
+            <p class="mt-1 text-2xl font-semibold tabular-nums" data-company-target="consumption">—</p>
+            <p class="text-xs text-muted-foreground">kWhEF/m²/an</p>
+          </div>
+
+          <div class="rounded-xl border border-border bg-background p-4">
+            <p class="text-xs uppercase tracking-wide text-muted-foreground">Seuil 2030 (référence)</p>
+            <p class="mt-1 text-2xl font-semibold tabular-nums" data-company-target="threshold">—</p>
+            <p class="text-xs text-muted-foreground" data-company-target="thresholdMeta">—</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-border p-4" data-company-target="resultBox">
+          <p class="text-sm font-medium" data-company-target="result">—</p>
+        </div>
+
+        <p class="text-xs text-muted-foreground" data-company-target="match"></p>
+      </div>
+    </div>
+  </div>
+</div>
