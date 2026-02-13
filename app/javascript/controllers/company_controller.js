@@ -1,13 +1,14 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["modal", "title", "activity", "consumption", "threshold", "thresholdMeta", "resultBox", "result", "match"]
+  static targets = ["modal", "title", "activity", "surface", "consumption", "threshold", "thresholdMeta", "resultBox", "result", "match"]
 
   open(event) {
     const dataset = event.currentTarget?.dataset || {}
     const companyName = (dataset.companyName || "").trim()
     const nafCode = (dataset.nafCode || "").trim()
     const nafLabel = (dataset.nafLabel || "").trim()
+    const surfaceUtile = (dataset.surfaceUtile || "").trim()
     const consoEfM2 = (dataset.consoEfM2 || "").trim()
     const threshold = (dataset.threshold || dataset.seuil2030 || "").trim()
     const thresholdSource = (dataset.thresholdSource || "").trim()
@@ -34,6 +35,7 @@ export default class extends Controller {
       this.activityTarget.textContent = "Code NAF indisponible."
     }
 
+    this.surfaceTarget.textContent = surfaceUtile ? surfaceUtile : "N/A"
     this.consumptionTarget.textContent = consoEfM2 ? consoEfM2 : "N/A"
     this.thresholdTarget.textContent = threshold ? threshold : "N/A"
     this.thresholdMetaTarget.textContent = [zone || "H1a", altitude || "<400m", "kWhEF/m²/an"].join(" • ")
@@ -66,17 +68,18 @@ export default class extends Controller {
 
     const matchTypeLabel = this.translateMatchType(matchType)
     const seuilMoyenLabel = averageThreshold ? `${averageThreshold} kWhEF/m²/an` : "N/A"
-    const seuilActiviteLabel = activityThreshold ? `${activityThreshold} kWhEF/m²/an` : "N/A"
     const seuilRefLabel = threshold ? `${threshold} kWhEF/m²/an` : "N/A"
-    const sourceLabel = thresholdSource === "activite" ? "activité" : "moyen"
+    const sourceLabel =
+      thresholdSource === "naf_max" ? "NAF (max)" :
+      thresholdSource === "avg_fallback" ? "moyen (fallback)" :
+      (thresholdSource || "—")
 
     const details = []
-    details.push(`Seuil de référence (max[moyen, activité]) : ${seuilRefLabel} (${sourceLabel})`)
-    details.push(`Seuil moyen : ${seuilMoyenLabel}`)
-    details.push(`Seuil activité (NAF ${matchTypeLabel}) : ${seuilActiviteLabel}`)
+    details.push(`Seuil de référence 2030 : ${seuilRefLabel} (${sourceLabel})`)
+    details.push(`Seuil moyen (toutes activités) : ${seuilMoyenLabel}`)
 
     if (matchLabel) {
-      details.push(matchLabel)
+      details.push(`${matchLabel} (${matchTypeLabel})`)
     } else {
       details.push("Aucune correspondance NAF (seuil activité indisponible).")
     }

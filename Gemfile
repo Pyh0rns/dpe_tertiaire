@@ -19,6 +19,11 @@ gem "tailwindcss-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
+# Ruby 3.3 + net-http 0.8.0 currently breaks Net::HTTP connections
+# (it calls TCPSocket.open(..., open_timeout:), which Ruby 3.3 doesn't accept).
+# Pin a compatible version so seeds/API enrichment works.
+gem "net-http", "0.6.0"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

@@ -30,9 +30,12 @@
             <button type="button" class="h-10 rounded-md border border-border bg-background px-4 text-sm font-medium hover:bg-muted/60" data-export-target="button" data-action="click->export#start">
               Exporter CSV
             </button>
-            <% if @selected_etiquette.present? || @selected_year.present? || @selected_departement.present? %>
-              <%= link_to "Réinitialiser", dpe_tertiaires_path, class: "text-sm text-muted-foreground underline" %>
-            <% end %>
+            <% has_filters = @selected_etiquette.present? || @selected_year.present? || @selected_departement.present? %>
+            <%= link_to "Réinitialiser", dpe_tertiaires_path,
+              class: [
+                "text-sm text-muted-foreground underline",
+                (has_filters ? "" : "invisible pointer-events-none")
+              ].join(" ") %>
           <% end %>
         </div>
       </div>
@@ -53,7 +56,7 @@
 
       <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-medium">Top 10 dépassements</h2>
+          <h2 class="text-lg font-medium">Top 10 dépassements <span class="text-sm font-light">- hors batiments publics</span></h2>
           <p class="text-xs text-muted-foreground">Classement dynamique selon les filtres (conso − seuil de référence).</p>
         </div>
         <div class="mt-4 overflow-auto rounded-xl border border-border">
@@ -143,7 +146,7 @@
 
       <div class="rounded-2xl border border-border bg-card p-4 shadow-sm">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-medium">Aperçu des résultats</h2>
+          <h2 class="text-lg font-medium">Aperçu des résultats <span class="text-sm font-light">- <%= @dpe_tertiaires.count %></span></h2>
           <p class="text-xs text-muted-foreground">Affichage limité à <%= DpeTertiairesController::TABLE_LIMIT %> lignes.</p>
         </div>
         <div class="mt-4 overflow-auto rounded-xl border border-border">
@@ -228,12 +231,12 @@
       <div class="flex flex-col gap-4 p-5">
         <p class="text-sm text-muted-foreground" data-company-target="activity"></p>
 
-        <div class="grid gap-3 sm:grid-cols-2">
-          <%# <div class="rounded-xl border border-border bg-background p-4">
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-border bg-background p-4">
             <p class="text-xs uppercase tracking-wide text-muted-foreground">Surface utile</p>
             <p class="mt-1 text-2xl font-semibold tabular-nums" data-company-target="surface">—</p>
             <p class="text-xs text-muted-foreground">m²</p>
-          </div> %>
+          </div>
 
           <div class="rounded-xl border border-border bg-background p-4">
             <p class="text-xs uppercase tracking-wide text-muted-foreground">Consommation (estimée)</p>

@@ -10,7 +10,7 @@ require "cgi"
 
 class DpeTertiairesController < ApplicationController
   MAP_LIMIT = 2000
-  TABLE_LIMIT = 200
+  TABLE_LIMIT = 250
   TOP_LIMIT = 10
   DEFAULT_VA_ZONE = "H1a"
   DEFAULT_VA_ALTITUDE = "<400m"
@@ -35,11 +35,11 @@ class DpeTertiairesController < ApplicationController
       .sort
 
     # Avoid memoizing thresholds data across deploys/JSON regenerations.
-    thresholds = DecretTertiaire::ValeursAbsolues.new
-    avg_seuil = thresholds.average_threshold_2030
+    avg_seuil = DecretTertiaire::ValeursAbsolues.new.average_threshold_2030
+    naf_thresholds = DecretTertiaire::SeuilsNafMax.new
 
     naf_memo = {}
-    @top_exceeders = top_exceeders_for_scope(scope, thresholds, avg_seuil, naf_memo)
+    @top_exceeders = top_exceeders_for_scope(scope, naf_thresholds, naf_memo)
     @dpe_tertiaires = scope.limit(TABLE_LIMIT).to_a
 
     @modal_payload_by_id = {}
@@ -47,27 +47,11 @@ class DpeTertiairesController < ApplicationController
     dpes_for_modal.each do |dpe|
       conso = dpe.conso_ef_kwh_m2_an
       match = if dpe.naf_code.present?
-        naf_memo[dpe.naf_code] ||= thresholds.resolve_for_naf(dpe.naf_code)
+        naf_memo[dpe.naf_code] ||= naf_thresholds.resolve_for_naf(dpe.naf_code)
       end
-      seuil_activite = match&.dig(:seuil_2030)
-
-      seuil_reference =
-        if avg_seuil.present? && seuil_activite.present?
-          [avg_seuil.to_f, seuil_activite.to_f].max
-        else
-          (seuil_activite.presence || avg_seuil)
-        end
-
-      seuil_reference_source =
-        if seuil_reference.blank?
-          nil
-        elsif avg_seuil.present? && seuil_activite.present?
-          (seuil_activite.to_f > avg_seuil.to_f) ? "activite" : "moyen"
-        elsif seuil_activite.present?
-          "activite"
-        else
-          "moyen"
-        end
+      seuil_naf_max = match&.dig(:seuil_2030)
+      seuil_reference = seuil_naf_max
+      seuil_reference_source = seuil_reference.present? ? "naf_max" : nil
 
       ok = if conso.present? && seuil_reference.present?
         conso <= seuil_reference.to_f
@@ -78,15 +62,15 @@ class DpeTertiairesController < ApplicationController
       @modal_payload_by_id[dpe.id] = {
         conso_ef_m2: conso,
         seuil_moyen_2030: avg_seuil,
-        seuil_2030: seuil_activite,
+        seuil_2030: seuil_naf_max,
         seuil_reference_2030: seuil_reference,
         seuil_reference_source: seuil_reference_source,
         ok: ok,
-        categorie: match&.dig(:categorie_activite),
-        sous_categorie: match&.dig(:sous_categorie),
+        categorie: match&.dig(:source_categorie_activite),
+        sous_categorie: match&.dig(:source_sous_categorie),
         match_type: match&.dig(:match_type),
-        zone: DEFAULT_VA_ZONE,
-        altitude: DEFAULT_VA_ALTITUDE
+        zone: (match&.dig(:zone_climatique) || DEFAULT_VA_ZONE),
+        altitude: (match&.dig(:altitude) || DEFAULT_VA_ALTITUDE)
       }
     end
 
@@ -280,7 +264,7 @@ class DpeTertiairesController < ApplicationController
     "export_progress_v1:#{job_id}"
   end
 
-  def top_exceeders_for_scope(scope, thresholds, avg_seuil, naf_memo)
+  def top_exceeders_for_scope(scope, naf_thresholds, naf_memo)
     top = []
 
     scope.find_each(batch_size: 1000) do |dpe|
@@ -289,20 +273,16 @@ class DpeTertiairesController < ApplicationController
       naf_code = dpe.naf_code.to_s.upcase.gsub(/[^0-9A-Z]/, "")
       next if naf_label.include?("administration publique") || naf_code.start_with?("84")
 
+      # Keep only records with a street number for better address quality.
+      next if dpe.numero_voie_ban.blank?
+
       conso = dpe.conso_ef_kwh_m2_an
       next if conso.blank?
 
       match = if dpe.naf_code.present?
-        naf_memo[dpe.naf_code] ||= thresholds.resolve_for_naf(dpe.naf_code)
+        naf_memo[dpe.naf_code] ||= naf_thresholds.resolve_for_naf(dpe.naf_code)
       end
-      seuil_activite = match&.dig(:seuil_2030)
-
-      seuil_reference =
-        if avg_seuil.present? && seuil_activite.present?
-          [avg_seuil.to_f, seuil_activite.to_f].max
-        else
-          (seuil_activite.presence || avg_seuil)
-        end
+      seuil_reference = match&.dig(:seuil_2030)
       next if seuil_reference.blank?
 
       delta = conso.to_f - seuil_reference.to_f

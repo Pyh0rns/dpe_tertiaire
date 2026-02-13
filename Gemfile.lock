@@ -156,6 +156,8 @@ GEM
     mini_mime (1.1.5)
     minitest (5.26.2)
     msgpack (1.8.0)
+    net-http (0.6.0)
+      uri
     net-imap (0.5.12)
       date
       net-protocol
@@ -349,6 +351,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
+  net-http (= 0.6.0)
   propshaft
   puma (>= 5.0)
   rails (~> 8.0.4)

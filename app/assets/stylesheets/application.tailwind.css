@@ -31,8 +31,14 @@
     @apply border-border;
   }
 
+  html {
+    /* Prevent horizontal layout shift when the vertical scrollbar appears/disappears. */
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-y: scroll;
   }
 }

@@ -1,0 +1,532 @@
+{
+  "metadata": {
+    "generated_at": "2026-02-13T08:19:52.675982+00:00",
+    "source": "data/seuils_valeurs_absolues.json",
+    "zone_climatique": "H1a",
+    "altitude": "<400m",
+    "rule": "max(seuil_2030) among activities matching the token (naf_codes / naf_prefixes / naf_divisions). naf_any is ignored.",
+    "note": "Extraction best-effort; the NAF hints in the annex are indicative only."
+  },
+  "naf_codes": {
+    "3315Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "vente_et_services_engins_nautiques_et_de_plaisance__vente_et_services_engins_nautique_s_et_de_plaisance_administration_et_bureaux_bure_aux_standards",
+      "source_categorie_activite": "Vente et services engins nautiques et de plaisance",
+      "source_sous_categorie": "Vente et services engins nautique s et de plaisance - Administration et bureaux (Bure aux Standards)"
+    },
+    "4669A": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "4711C": {
+      "seuil_2030": 1395,
+      "source_cle_activite": "grande_surface_alimentaire_superette_surface_de_vente_400_m2__gsa_superette_zone_de_vente_froid_positif_et_negatif",
+      "source_categorie_activite": "Grande Surface Alimentaire - Supérette (surface de vente < 400 m²)",
+      "source_sous_categorie": "GSA - Supérette - Zone de vente - Froid positif et négatif"
+    },
+    "4711D": {
+      "seuil_2030": 1361,
+      "source_cle_activite": "grande_surface_alimentaire_petit_supermarche_400_m2_surface_de_vente_1_000_m2__gsa_petit_supermarche_zone_d_e_vente_produits_frais_et_surgeles",
+      "source_categorie_activite": "Grande Surface Alimentaire - Petit supermarché (400 m² ≤ surface de vente < 1 000 m²)",
+      "source_sous_categorie": "GSA - Petit supermarché - Zone d e vente - Produits frais et surgelés"
+    },
+    "4711E": {
+      "seuil_2030": 1361,
+      "source_cle_activite": "grande_surface_alimentaire_petit_supermarche_400_m2_surface_de_vente_1_000_m2__gsa_petit_supermarche_zone_d_e_vente_produits_frais_et_surgeles",
+      "source_categorie_activite": "Grande Surface Alimentaire - Petit supermarché (400 m² ≤ surface de vente < 1 000 m²)",
+      "source_sous_categorie": "GSA - Petit supermarché - Zone d e vente - Produits frais et surgelés"
+    },
+    "4711F": {
+      "seuil_2030": 1252,
+      "source_cle_activite": "grande_surface_alimentaire_grand_supermarche_1_0_00_m2_surface_de_vente_3_000_m2__gsa_grand_supermarche_zone_d_e_vente_produits_frais_et_surgeles",
+      "source_categorie_activite": "Grande Surface Alimentaire - Grand supermarché (1 0 00 m² ≤ surface de vente < 3 000 m²)",
+      "source_sous_categorie": "GSA - Grand supermarché - Zone d e vente - Produits frais et surgelés"
+    },
+    "4752B": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "4753Z": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "4789Z": {
+      "seuil_2030": 35,
+      "source_cle_activite": "commerce_halles_et_marche_couvert__halles_et_marche_couvert_etal_o_u_stand_avec_meubles_de_froid",
+      "source_categorie_activite": "Commerce - Halles et marché couvert",
+      "source_sous_categorie": "Halles et marché couvert - Etal o u stand avec meubles de froid"
+    },
+    "4920Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "logistique__logistique_administration_et_bu_reaux_bureaux_standards",
+      "source_categorie_activite": "Logistique",
+      "source_sous_categorie": "Logistique - Administration et bu reaux (Bureaux Standards)"
+    },
+    "4941B": {
+      "seuil_2030": 107,
+      "source_cle_activite": "logistique__logistique_administration_et_bu_reaux_bureaux_standards",
+      "source_categorie_activite": "Logistique",
+      "source_sous_categorie": "Logistique - Administration et bu reaux (Bureaux Standards)"
+    },
+    "5020Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "logistique__logistique_administration_et_bu_reaux_bureaux_standards",
+      "source_categorie_activite": "Logistique",
+      "source_sous_categorie": "Logistique - Administration et bu reaux (Bureaux Standards)"
+    },
+    "5040Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "logistique__logistique_administration_et_bu_reaux_bureaux_standards",
+      "source_categorie_activite": "Logistique",
+      "source_sous_categorie": "Logistique - Administration et bu reaux (Bureaux Standards)"
+    },
+    "5121Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "logistique__logistique_administration_et_bu_reaux_bureaux_standards",
+      "source_categorie_activite": "Logistique",
+      "source_sous_categorie": "Logistique - Administration et bu reaux (Bureaux Standards)"
+    },
+    "5210A": {
+      "seuil_2030": 107,
+      "source_cle_activite": "logistique__logistique_administration_et_bu_reaux_bureaux_standards",
+      "source_categorie_activite": "Logistique",
+      "source_sous_categorie": "Logistique - Administration et bu reaux (Bureaux Standards)"
+    },
+    "5210B": {
+      "seuil_2030": 107,
+      "source_cle_activite": "logistique__logistique_administration_et_bu_reaux_bureaux_standards",
+      "source_categorie_activite": "Logistique",
+      "source_sous_categorie": "Logistique - Administration et bu reaux (Bureaux Standards)"
+    },
+    "5221Z": {
+      "seuil_2030": 232,
+      "source_cle_activite": "transport_ferroviaire_et_guide_de_voyageurs__transport_ferroviaire_et_guide_de_voyageurs_atelier_de_maintenance_du_materiel_rou_lant_n_1_a_3",
+      "source_categorie_activite": "Transport ferroviaire et guidé de voyageurs",
+      "source_sous_categorie": "Transport ferroviaire et guidé de voyageurs - Atelier de maintenance du matériel rou lant - N 1 à 3"
+    },
+    "5222Z": {
+      "seuil_2030": 109,
+      "source_cle_activite": "transport_maritime_ou_fluvial_de_voyageurs__transport_maritime_ou_fluvial_de_voyageurs_atelier_de_maintenance",
+      "source_categorie_activite": "Transport maritime ou fluvial de voyageurs",
+      "source_sous_categorie": "Transport maritime ou fluvial de voyageurs - Atelier de maintenance"
+    },
+    "5223Z": {
+      "seuil_2030": 137,
+      "source_cle_activite": "transport_aerien_de_voyageurs_site_aeroportuaire__transport_aerien_de_voyageurs_z_one_passagers_et_parties_communes_de_la_zone_commer_ciale",
+      "source_categorie_activite": "Transport aérien de voyageurs - Site aéroportuaire",
+      "source_sous_categorie": "Transport aérien de voyageurs - Z one passagers et parties communes de la zone commer ciale"
+    },
+    "5510Z": {
+      "seuil_2030": 468,
+      "source_cle_activite": "hotellerie__hotel_piscine_dont_vestiaires_douches_et_sanitaires_associes",
+      "source_categorie_activite": "Hôtellerie",
+      "source_sous_categorie": "Hôtel - Piscine (dont vestiaires, douches et sanitaires associés)"
+    },
+    "5520Z": {
+      "seuil_2030": 317,
+      "source_cle_activite": "residence_de_tourisme_et_village_ou_club_de_vacance_s__residence_de_tourisme_village_ou_club_de_vacances_erp_piscine_dont_vestiaires_douches_et_sanitaires_associes",
+      "source_categorie_activite": "Résidence de tourisme et village ou club de vacance s",
+      "source_sous_categorie": "Résidence de tourisme, village ou club de vacances, ERP - Piscine (dont vestiaires, douches et sanitaires associés)"
+    },
+    "5530Z": {
+      "seuil_2030": 155,
+      "source_cle_activite": "terrain_de_camping_et_parcs_pour_caravanes_ou_vehic_ules_de_loisirs__terrain_de_camping_blocs_sanita_ires",
+      "source_categorie_activite": "Terrain de camping et parcs pour caravanes ou véhic ules de loisirs",
+      "source_sous_categorie": "Terrain de camping - Blocs sanita ires"
+    },
+    "5610A": {
+      "seuil_2030": 846,
+      "source_cle_activite": "restauration_debit_de_boisson__restauration_et_debit_de_boisson_reserve_et_ou_meubles_froid_negatif",
+      "source_categorie_activite": "Restauration - Débit de boisson",
+      "source_sous_categorie": "Restauration et débit de boisson - Réserve et/ou meubles froid négatif"
+    },
+    "5610B": {
+      "seuil_2030": 846,
+      "source_cle_activite": "restauration_debit_de_boisson__restauration_et_debit_de_boisson_reserve_et_ou_meubles_froid_negatif",
+      "source_categorie_activite": "Restauration - Débit de boisson",
+      "source_sous_categorie": "Restauration et débit de boisson - Réserve et/ou meubles froid négatif"
+    },
+    "5610C": {
+      "seuil_2030": 846,
+      "source_cle_activite": "restauration_debit_de_boisson__restauration_et_debit_de_boisson_reserve_et_ou_meubles_froid_negatif",
+      "source_categorie_activite": "Restauration - Débit de boisson",
+      "source_sous_categorie": "Restauration et débit de boisson - Réserve et/ou meubles froid négatif"
+    },
+    "5629A": {
+      "seuil_2030": 846,
+      "source_cle_activite": "restauration_debit_de_boisson__restauration_et_debit_de_boisson_reserve_et_ou_meubles_froid_negatif",
+      "source_categorie_activite": "Restauration - Débit de boisson",
+      "source_sous_categorie": "Restauration et débit de boisson - Réserve et/ou meubles froid négatif"
+    },
+    "5629B": {
+      "seuil_2030": 846,
+      "source_cle_activite": "restauration_debit_de_boisson__restauration_et_debit_de_boisson_reserve_et_ou_meubles_froid_negatif",
+      "source_categorie_activite": "Restauration - Débit de boisson",
+      "source_sous_categorie": "Restauration et débit de boisson - Réserve et/ou meubles froid négatif"
+    },
+    "5630Z": {
+      "seuil_2030": 846,
+      "source_cle_activite": "restauration_debit_de_boisson__restauration_et_debit_de_boisson_reserve_et_ou_meubles_froid_negatif",
+      "source_categorie_activite": "Restauration - Débit de boisson",
+      "source_sous_categorie": "Restauration et débit de boisson - Réserve et/ou meubles froid négatif"
+    },
+    "5911C": {
+      "seuil_2030": 116,
+      "source_cle_activite": "audiovisuel_television_et_production_cinema__television_et_production_cinema_studio_denregistrement_et_de_diffusion_demission_s_televisees",
+      "source_categorie_activite": "Audiovisuel - Télévision et production cinéma",
+      "source_sous_categorie": "Télévision et production cinéma - Studio d’enregistrement et de diffusion d’émission s télévisées"
+    },
+    "6010Z": {
+      "seuil_2030": 116,
+      "source_cle_activite": "audiovisuel_radio__radio_studio_denregistrement_e_t_de_diffusion_demissions_radiophoniques",
+      "source_categorie_activite": "Audiovisuel - Radio",
+      "source_sous_categorie": "Radio - Studio d’enregistrement e t de diffusion d’émissions radiophoniques"
+    },
+    "6020A": {
+      "seuil_2030": 116,
+      "source_cle_activite": "audiovisuel_television_et_production_cinema__television_et_production_cinema_studio_denregistrement_et_de_diffusion_demission_s_televisees",
+      "source_categorie_activite": "Audiovisuel - Télévision et production cinéma",
+      "source_sous_categorie": "Télévision et production cinéma - Studio d’enregistrement et de diffusion d’émission s télévisées"
+    },
+    "6020B": {
+      "seuil_2030": 116,
+      "source_cle_activite": "audiovisuel_television_et_production_cinema__television_et_production_cinema_studio_denregistrement_et_de_diffusion_demission_s_televisees",
+      "source_categorie_activite": "Audiovisuel - Télévision et production cinéma",
+      "source_sous_categorie": "Télévision et production cinéma - Studio d’enregistrement et de diffusion d’émission s télévisées"
+    },
+    "6311Z": {
+      "seuil_2030": 2343,
+      "source_cle_activite": "salle_serveurs_et_centre_dexploitation_informatiqu_e_data_center__tres_grand_data_center_surface_s_alle_it_10_000_m2",
+      "source_categorie_activite": "Salle serveurs et centre d’exploitation informatiqu e (Data Center)",
+      "source_sous_categorie": "Très grand data center (surface s alle IT ≥ 10 000 m²)"
+    },
+    "6312Z": {
+      "seuil_2030": 2343,
+      "source_cle_activite": "salle_serveurs_et_centre_dexploitation_informatiqu_e_data_center__tres_grand_data_center_surface_s_alle_it_10_000_m2",
+      "source_categorie_activite": "Salle serveurs et centre d’exploitation informatiqu e (Data Center)",
+      "source_sous_categorie": "Très grand data center (surface s alle IT ≥ 10 000 m²)"
+    },
+    "6820B": {
+      "seuil_2030": 107,
+      "source_cle_activite": "parc_d_expositions__parc_dexpositions_administrati_on_et_bureaux_bureaux_standards",
+      "source_categorie_activite": "Parc d'expositions",
+      "source_sous_categorie": "Parc d’expositions - Administrati on et bureaux (Bureaux Standards)"
+    },
+    "7500Z": {
+      "seuil_2030": 318,
+      "source_cle_activite": "culture_et_spectacles_especes_vivantes__especes_vivantes_zone_de_soins_veterinaires",
+      "source_categorie_activite": "Culture et spectacles - Espèces vivantes",
+      "source_sous_categorie": "Espèces vivantes - Zone de soins vétérinaires"
+    },
+    "8211Z": {
+      "seuil_2030": 182,
+      "source_cle_activite": "bureaux_service_public_banque__bureaux_salle_haute_intensite_salle_de_marche",
+      "source_categorie_activite": "Bureaux - Service Public - Banque",
+      "source_sous_categorie": "Bureaux - Salle Haute Intensité - Salle de marché"
+    },
+    "8510Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "enseignement_primaire__enseignement_primaire_administr_ation_et_bureaux_bureaux_standards",
+      "source_categorie_activite": "Enseignement primaire",
+      "source_sous_categorie": "Enseignement primaire - Administr ation et bureaux (Bureaux Standards)"
+    },
+    "8520Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "enseignement_primaire__enseignement_primaire_administr_ation_et_bureaux_bureaux_standards",
+      "source_categorie_activite": "Enseignement primaire",
+      "source_sous_categorie": "Enseignement primaire - Administr ation et bureaux (Bureaux Standards)"
+    },
+    "8531Z": {
+      "seuil_2030": 160,
+      "source_cle_activite": "enseignement_secondaire__enseignement_secondaire_salle_d_e_tp",
+      "source_categorie_activite": "Enseignement secondaire",
+      "source_sous_categorie": "Enseignement secondaire - Salle d e TP"
+    },
+    "8532Z": {
+      "seuil_2030": 160,
+      "source_cle_activite": "enseignement_secondaire__enseignement_secondaire_salle_d_e_tp",
+      "source_categorie_activite": "Enseignement secondaire",
+      "source_sous_categorie": "Enseignement secondaire - Salle d e TP"
+    },
+    "8542Z": {
+      "seuil_2030": 179,
+      "source_cle_activite": "enseignement_superieur__enseignement_superieur_salle_de_formation_d_enseignement_ou_de_tp",
+      "source_categorie_activite": "Enseignement supérieur",
+      "source_sous_categorie": "Enseignement supérieur - Salle de formation, d'enseignement ou de TP"
+    },
+    "8559A": {
+      "seuil_2030": 124,
+      "source_cle_activite": "enseignement_formation_continue_pour_adultes__formation_continue_pour_adultes_salle_de_formation_et_d_enseignement_banalise_av_ec_process",
+      "source_categorie_activite": "Enseignement - Formation continue pour adultes",
+      "source_sous_categorie": "Formation continue pour adultes - Salle de formation et d'enseignement banalisé - Av ec Process"
+    },
+    "8560Z": {
+      "seuil_2030": 91,
+      "source_cle_activite": "enseignement_secondaire__enseignement_secondaire_interna_t_secondaire",
+      "source_categorie_activite": "Enseignement secondaire",
+      "source_sous_categorie": "Enseignement secondaire - Interna t secondaire"
+    },
+    "8610Z": {
+      "seuil_2030": 1508,
+      "source_cle_activite": "sante_centre_hospitalier__centre_hospitalier_sterilisatio_n",
+      "source_categorie_activite": "Santé - Centre hospitalier",
+      "source_sous_categorie": "Centre hospitalier - Stérilisatio n"
+    },
+    "8690B": {
+      "seuil_2030": 1508,
+      "source_cle_activite": "sante_centre_hospitalier__centre_hospitalier_sterilisatio_n",
+      "source_categorie_activite": "Santé - Centre hospitalier",
+      "source_sous_categorie": "Centre hospitalier - Stérilisatio n"
+    },
+    "8690E": {
+      "seuil_2030": 229,
+      "source_cle_activite": "sante_sante_liberale__sante_liberale_imagerie_medical_e_y_compris_accueil_et_salle_dattente_associes",
+      "source_categorie_activite": "Santé - Santé libérale",
+      "source_sous_categorie": "Santé libérale - Imagerie médical e (y compris accueil et salle d’attente associés)"
+    },
+    "8710A": {
+      "seuil_2030": 576,
+      "source_cle_activite": "sante_etablissement_medico_social__etablissement_de_balneotherapie_bassin_et_piscine_dont_vestiaires_et_douches",
+      "source_categorie_activite": "Santé - Etablissement médico-social",
+      "source_sous_categorie": "Etablissement de Balnéothérapie - Bassin et Piscine (dont vestiaires et douches)"
+    },
+    "8710B": {
+      "seuil_2030": 145,
+      "source_cle_activite": "sante_etablissement_medico_social__etablissement_d_hebergement_socia_l_ou_medico_social_de_mineurs_en_difficultes_mecs_zone_de_vie",
+      "source_categorie_activite": "Santé - Etablissement médico-social",
+      "source_sous_categorie": "Etablissement d'hébergement socia l ou médico-social de mineurs en difficultés (MECS) - Zone de vie"
+    },
+    "8710C": {
+      "seuil_2030": 576,
+      "source_cle_activite": "sante_etablissement_medico_social__etablissement_de_balneotherapie_bassin_et_piscine_dont_vestiaires_et_douches",
+      "source_categorie_activite": "Santé - Etablissement médico-social",
+      "source_sous_categorie": "Etablissement de Balnéothérapie - Bassin et Piscine (dont vestiaires et douches)"
+    },
+    "8790A": {
+      "seuil_2030": 576,
+      "source_cle_activite": "sante_etablissement_medico_social__etablissement_de_balneotherapie_bassin_et_piscine_dont_vestiaires_et_douches",
+      "source_categorie_activite": "Santé - Etablissement médico-social",
+      "source_sous_categorie": "Etablissement de Balnéothérapie - Bassin et Piscine (dont vestiaires et douches)"
+    },
+    "8891A": {
+      "seuil_2030": 107,
+      "source_cle_activite": "accueil_petite_enfance__accueil_petite_enfance_administ_ration_et_bureaux_bureaux_standards",
+      "source_categorie_activite": "Accueil petite enfance",
+      "source_sous_categorie": "Accueil petite enfance - Administ ration et bureaux (Bureaux Standards)"
+    },
+    "9002Z": {
+      "seuil_2030": 157,
+      "source_cle_activite": "culture_et_spectacles_salle_de_spectacles_vivants_avec_protection_patrimoniale__salle_de_spectacles_vivants_avec_protection_patrimoniale_foyer_et_zone_de_convivia_lite",
+      "source_categorie_activite": "Culture et spectacles - Salle de spectacles vivants avec protection patrimoniale",
+      "source_sous_categorie": "Salle de spectacles vivants avec protection patrimoniale - Foyer et zone de convivia lité"
+    },
+    "9004Z": {
+      "seuil_2030": 157,
+      "source_cle_activite": "culture_et_spectacles_salle_de_spectacles_vivants_avec_protection_patrimoniale__salle_de_spectacles_vivants_avec_protection_patrimoniale_foyer_et_zone_de_convivia_lite",
+      "source_categorie_activite": "Culture et spectacles - Salle de spectacles vivants avec protection patrimoniale",
+      "source_sous_categorie": "Salle de spectacles vivants avec protection patrimoniale - Foyer et zone de convivia lité"
+    },
+    "9101Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "culture_et_spectacles_bibliotheque_mediatheque_e_t_service_darchives__bibliotheque_mediatheque_et_serv_ice_darchives_administration_et_bureaux_bureaux_standards",
+      "source_categorie_activite": "Culture et spectacles - Bibliothèque, médiathèque e t service d’archives",
+      "source_sous_categorie": "Bibliothèque, médiathèque et serv ice d’archives - Administration et bureaux (Bureaux Standards)"
+    },
+    "9102Z": {
+      "seuil_2030": 118,
+      "source_cle_activite": "culture_et_spectacles_musee_ou_centre_d_art_avec_protection_patrimoniale__musee_ou_centre_dart_avec_protec_tion_patrimoniale_administration_et_bureaux_bure_aux_standards",
+      "source_categorie_activite": "Culture et spectacles - Musée ou centre d'art avec protection patrimoniale",
+      "source_sous_categorie": "Musée ou centre d’art avec protec tion patrimoniale - Administration et bureaux (Bure aux Standards)"
+    },
+    "9103Z": {
+      "seuil_2030": 107,
+      "source_cle_activite": "culture_et_spectacles_musee_ou_centre_d_art_sans_protection_patrimoniale__musee_ou_centre_dart_sans_protec_tion_patrimoniale_administration_et_bureaux_bure_aux_standards",
+      "source_categorie_activite": "Culture et spectacles - Musée ou centre d'art sans protection patrimoniale",
+      "source_sous_categorie": "Musée ou centre d’art sans protec tion patrimoniale - Administration et bureaux (Bure aux Standards)"
+    },
+    "9104Z": {
+      "seuil_2030": 318,
+      "source_cle_activite": "culture_et_spectacles_especes_vivantes__especes_vivantes_zone_de_soins_veterinaires",
+      "source_categorie_activite": "Culture et spectacles - Espèces vivantes",
+      "source_sous_categorie": "Espèces vivantes - Zone de soins vétérinaires"
+    },
+    "9200Z": {
+      "seuil_2030": 549,
+      "source_cle_activite": "etablissement_de_nuit_et_de_loisirs__etablissement_de_nuit_et_de_loisi_rs_espace_aqua_ludique",
+      "source_categorie_activite": "Etablissement de nuit et de loisirs",
+      "source_sous_categorie": "Etablissement de nuit et de loisi rs - Espace aqua ludique"
+    },
+    "9312Z": {
+      "seuil_2030": 549,
+      "source_cle_activite": "etablissement_de_nuit_et_de_loisirs__etablissement_de_nuit_et_de_loisi_rs_espace_aqua_ludique",
+      "source_categorie_activite": "Etablissement de nuit et de loisirs",
+      "source_sous_categorie": "Etablissement de nuit et de loisi rs - Espace aqua ludique"
+    },
+    "9321Z": {
+      "seuil_2030": 219,
+      "source_cle_activite": "parc_d_attraction_et_parc_a_theme__parc_dattraction_et_parc_a_theme_attraction_batiment_clos",
+      "source_categorie_activite": "Parc d'attraction et parc à thème",
+      "source_sous_categorie": "Parc d’attraction et parc à thème - Attraction bâtiment clos"
+    },
+    "9329Z": {
+      "seuil_2030": 549,
+      "source_cle_activite": "etablissement_de_nuit_et_de_loisirs__etablissement_de_nuit_et_de_loisi_rs_espace_aqua_ludique",
+      "source_categorie_activite": "Etablissement de nuit et de loisirs",
+      "source_sous_categorie": "Etablissement de nuit et de loisi rs - Espace aqua ludique"
+    },
+    "9601A": {
+      "seuil_2030": 1136,
+      "source_cle_activite": "blanchisserie_dite_industrielle__blanchisserie_dite_industrielle_lavage_sechage_et_finition",
+      "source_categorie_activite": "Blanchisserie dite « industrielle »",
+      "source_sous_categorie": "Blanchisserie dite « industrielle » - Lavage, Séchage et Finition"
+    },
+    "9601B": {
+      "seuil_2030": 1136,
+      "source_cle_activite": "blanchisserie_dite_industrielle__blanchisserie_dite_industrielle_lavage_sechage_et_finition",
+      "source_categorie_activite": "Blanchisserie dite « industrielle »",
+      "source_sous_categorie": "Blanchisserie dite « industrielle » - Lavage, Séchage et Finition"
+    },
+    "9603Z": {
+      "seuil_2030": 7684,
+      "source_cle_activite": "service_funeraire__service_funeraire_zone_de_prepa_ration_et_cremation_avec_four",
+      "source_categorie_activite": "Service funéraire",
+      "source_sous_categorie": "Service funéraire - Zone de prépa ration et crémation (avec four)"
+    }
+  },
+  "naf_prefixes": {
+    "1111": {
+      "seuil_2030": 116,
+      "source_cle_activite": "audiovisuel_television_et_production_cinema__television_et_production_cinema_studio_denregistrement_et_de_diffusion_demission_s_televisees",
+      "source_categorie_activite": "Audiovisuel - Télévision et production cinéma",
+      "source_sous_categorie": "Télévision et production cinéma - Studio d’enregistrement et de diffusion d’émission s télévisées"
+    },
+    "1215": {
+      "seuil_2030": 116,
+      "source_cle_activite": "audiovisuel_television_et_production_cinema__television_et_production_cinema_studio_denregistrement_et_de_diffusion_demission_s_televisees",
+      "source_categorie_activite": "Audiovisuel - Télévision et production cinéma",
+      "source_sous_categorie": "Télévision et production cinéma - Studio d’enregistrement et de diffusion d’émission s télévisées"
+    },
+    "2124": {
+      "seuil_2030": 87,
+      "source_cle_activite": "stationnement__stationnement_aire_de_lavage_en_infra_ou_superstructure",
+      "source_categorie_activite": "Stationnement",
+      "source_sous_categorie": "Stationnement - Aire de lavage ( en infra ou superstructure)"
+    },
+    "2311": {
+      "seuil_2030": 1608,
+      "source_cle_activite": "justice_etablissement_penitentiaire__etablissement_penitentiaire_bla_nchisserie",
+      "source_categorie_activite": "Justice - Etablissement pénitentiaire",
+      "source_sous_categorie": "Etablissement pénitentiaire - Bla nchisserie"
+    },
+    "2312": {
+      "seuil_2030": 1608,
+      "source_cle_activite": "justice_etablissement_penitentiaire__etablissement_penitentiaire_bla_nchisserie",
+      "source_categorie_activite": "Justice - Etablissement pénitentiaire",
+      "source_sous_categorie": "Etablissement pénitentiaire - Bla nchisserie"
+    },
+    "4613": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "4663": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "4673": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "4674": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "4759": {
+      "seuil_2030": 110,
+      "source_cle_activite": "grande_surface_de_bricolage_gsb_et_negoce_et_dist_ribution_de_materiaux__gsb_et_negoce_et_distribution_de_materiaux_de_construction_zone_de_vente_electro_intensive",
+      "source_categorie_activite": "Grande surface de bricolage (GSB) et Négoce et dist ribution de matériaux",
+      "source_sous_categorie": "GSB et Négoce et distribution de matériaux de construction - Zone de vente électro- intensive"
+    },
+    "8423": {
+      "seuil_2030": 1608,
+      "source_cle_activite": "justice_etablissement_penitentiaire__etablissement_penitentiaire_bla_nchisserie",
+      "source_categorie_activite": "Justice - Etablissement pénitentiaire",
+      "source_sous_categorie": "Etablissement pénitentiaire - Bla nchisserie"
+    },
+    "8621": {
+      "seuil_2030": 229,
+      "source_cle_activite": "sante_sante_liberale__sante_liberale_imagerie_medical_e_y_compris_accueil_et_salle_dattente_associes",
+      "source_categorie_activite": "Santé - Santé libérale",
+      "source_sous_categorie": "Santé libérale - Imagerie médical e (y compris accueil et salle d’attente associés)"
+    },
+    "8622": {
+      "seuil_2030": 229,
+      "source_cle_activite": "sante_sante_liberale__sante_liberale_imagerie_medical_e_y_compris_accueil_et_salle_dattente_associes",
+      "source_categorie_activite": "Santé - Santé libérale",
+      "source_sous_categorie": "Santé libérale - Imagerie médical e (y compris accueil et salle d’attente associés)"
+    },
+    "8623": {
+      "seuil_2030": 229,
+      "source_cle_activite": "sante_sante_liberale__sante_liberale_imagerie_medical_e_y_compris_accueil_et_salle_dattente_associes",
+      "source_categorie_activite": "Santé - Santé libérale",
+      "source_sous_categorie": "Santé libérale - Imagerie médical e (y compris accueil et salle d’attente associés)"
+    },
+    "8690": {
+      "seuil_2030": 576,
+      "source_cle_activite": "sante_etablissement_medico_social__etablissement_de_balneotherapie_bassin_et_piscine_dont_vestiaires_et_douches",
+      "source_categorie_activite": "Santé - Etablissement médico-social",
+      "source_sous_categorie": "Etablissement de Balnéothérapie - Bassin et Piscine (dont vestiaires et douches)"
+    },
+    "8790": {
+      "seuil_2030": 156,
+      "source_cle_activite": "justice_protection_judiciaire_de_la_jeunesse__protection_judiciaire_de_la_jeune_sse_hebergement_des_mineurs",
+      "source_categorie_activite": "Justice - Protection judiciaire de la Jeunesse",
+      "source_sous_categorie": "Protection judiciaire de la Jeune sse - Hébergement des mineurs"
+    },
+    "8891": {
+      "seuil_2030": 576,
+      "source_cle_activite": "sante_etablissement_medico_social__etablissement_de_balneotherapie_bassin_et_piscine_dont_vestiaires_et_douches",
+      "source_categorie_activite": "Santé - Etablissement médico-social",
+      "source_sous_categorie": "Etablissement de Balnéothérapie - Bassin et Piscine (dont vestiaires et douches)"
+    },
+    "9601": {
+      "seuil_2030": 1136,
+      "source_cle_activite": "blanchisserie_dite_industrielle__blanchisserie_dite_industrielle_lavage_sechage_et_finition",
+      "source_categorie_activite": "Blanchisserie dite « industrielle »",
+      "source_sous_categorie": "Blanchisserie dite « industrielle » - Lavage, Séchage et Finition"
+    }
+  },
+  "naf_divisions": {
+    "45": {
+      "seuil_2030": 93,
+      "source_cle_activite": "grande_surface_specialisee_equipement_automobile_et_moto__gss_equipement_automobile_et_mo_to_zone_de_vente",
+      "source_categorie_activite": "Grande Surface Spécialisée - Equipement automobile et moto",
+      "source_sous_categorie": "GSS - Equipement automobile et mo to - Zone de vente"
+    },
+    "46": {
+      "seuil_2030": 224,
+      "source_cle_activite": "commerce_de_gros_marche_dinteret_national__commerce_de_gros_primeur_zone_en_temperature_dirigee",
+      "source_categorie_activite": "Commerce de gros (Marché d’intérêt national)",
+      "source_sous_categorie": "Commerce de gros - Primeur - Zone en température dirigée"
+    },
+    "47": {
+      "seuil_2030": 843,
+      "source_cle_activite": "commerce_drive_isole_alimentaire__drive_isole_alimentaire_reserv_e_et_drive_froid_negatif",
+      "source_categorie_activite": "Commerce - Drive isolé alimentaire",
+      "source_sous_categorie": "Drive isolé alimentaire - Réserv e et Drive - Froid négatif"
+    }
+  }
+}
